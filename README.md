@@ -19,7 +19,7 @@ Welcome! I am a Data Analyst specialising in building end-to-end analytical solu
 ## Featured Projects
 
 ### SaaS & Revenue Ops: RavenStack Analysis
-**Tools:** Python (NLP/Seaborn), SQL, Power BI
+**Tools:** Python (NLP/Seaborn), MySQL Workbench, Power BI
 
 **Goal:** Investigate an $82k retention leak happening despite a 750% annual revenue surge.
 
@@ -30,7 +30,7 @@ Welcome! I am a Data Analyst specialising in building end-to-end analytical solu
 📁 [View Project Folder](./ravenstack-saas-eda)
 
 ### Public Health: Global COVID-19 Resilience
-**Tools:** Python (Seaborn/Pandas), SQL, Power BI
+**Tools:** Python (Seaborn/Pandas), MySQL Workbench, Power BI
 
 **Goal:** Determine the threshold for "National Resilience" during the initial 2020 pandemic surge.
 
@@ -41,7 +41,7 @@ Welcome! I am a Data Analyst specialising in building end-to-end analytical solu
 📁 [View Project Folder](./covid-19-eda)
 
 ### EdTech: Walsoft Student Performance Analysis
-**Tools:** SQL, Power BI (Advanced DAX)
+**Tools:** MySQL Workbench, Power BI (Advanced DAX)
 
 **Goal:** Identify the primary demographic and behavioral drivers of student success in technical cohorts.
 
@@ -52,7 +52,7 @@ Welcome! I am a Data Analyst specialising in building end-to-end analytical solu
 📁 [View Project Folder](./walsoft-student-analysis)
 
 ### Market Research: NYC Airbnb Audit
-**Tools:** SQL, Tableau
+**Tools:** MySQL Workbench, Tableau
 
 **Goal:** Evaluate the pricing consistency and investment potential, host reliability and supply and inventory of the NYC short term rental market.
 
@@ -63,7 +63,7 @@ Welcome! I am a Data Analyst specialising in building end-to-end analytical solu
 📁 [View Project Folder](./airbnb-open-data-analysis)
 
 ### Retail Operations: Cafe Sales Integrity Audit
-**Tools:** SQL, Tableau
+**Tools:** MySQL Workbench, Tableau
 
 **Goal:** Conduct a root cause analysis of systemic transaction "Errors" that were masking true monthly revenue.
 
@@ -74,7 +74,7 @@ Welcome! I am a Data Analyst specialising in building end-to-end analytical solu
 📁 [View Project Folder](./cafe-sales-analysis)
 
 ## Technical Skills Summary
-- **Data Engineering & Database:** SQL (MySQL, PostgreSQL), CTEs, Window Functions, Schema Design, Data Wrangling
+- **Data Engineering & Database:** SQL (MySQL Workbench), CTEs, Window Functions, Schema Design, Data Wrangling
 
 - **Programming & Analysis:** Python (Pandas, NumPy, Plotly, Seaborn, TextBlob for NLP), Statistical Correlation, Sentiment Analysis
 
