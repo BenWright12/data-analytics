@@ -1,0 +1,9 @@
+Python libraries used throughout the notebook:
+
+Core Data Processing
+- pandas==2.3.2
+- numpy == 2.3.2
+
+Visualisation
+- matplotlib==3.10.6
+- seaborn==0.13.2

@@ -1,0 +1,74 @@
+----------------------------------------------------------- 
+WALSOFT STUDENT ANALYSIS DASHBOARD - DAX MEASURES
+Project: Walsoft Student Performance Monitoring
+Author: Ben Wright
+Last Updated: Feb 2026
+----------------------------------------------------------- 
+
+
+=========================================================== 
+   1. ENROLMENT INSIGHTS AND STUDENT PROFILE
+===========================================================
+-- Total Students
+Total Students = COUNTROWS(cleaned_walsoft_dataset)
+
+-- Average Age
+Average Age = AVERAGE(cleaned_walsoft_dataset[Age])
+
+-- Most Common Previous Education 
+Most Common Previous Education = 
+VAR TopTable =
+    TOPN(
+        1,
+        VALUES(cleaned_walsoft_dataset[Previous_Education]),
+        [Total Students],
+        DESC
+    )
+
+VAR TopValue = MAXX(TopTable, [Previous_Education])
+
+RETURN
+UPPER(LEFT(TopValue, 1)) & LOWER(RIGHT(TopValue, LEN(TopValue) - 1))
+
+
+===========================================================
+   2. TECHNICAL PROFICIENCY
+===========================================================
+-- Average Entry Exam Score
+Average Entry Exam Score = AVERAGE('cleaned_walsoft_dataset (2)'[Entry_Exam])
+
+-- Average Python Score
+Average Python Score = AVERAGE('cleaned_walsoft_dataset (2)'[Python])
+
+-- Average Database Score
+Average Database Score = AVERAGE('cleaned_walsoft_dataset (2)'[Database_Skills])
+
+-- Age Category
+Age Category = 
+SWITCH(
+    TRUE(),
+    'cleaned_walsoft_dataset'[Age] < 30, "< 30",
+    'cleaned_walsoft_dataset'[Age] <= 40, "30-40",
+    'cleaned_walsoft_dataset'[Age] <= 50, "40-50",
+    'cleaned_walsoft_dataset'[Age] <= 60, "50-60",
+    'cleaned_walsoft_dataset'[Age] <= 70, "60-70",
+    "Over 70"
+)
+
+===========================================================
+   3. ENGAGEMENT ANALYTICS
+===========================================================
+-- Average Study Hours
+Average Study Hours = AVERAGE('cleaned_walsoft_dataset (2)'[Study_Hours])
+
+-- Country with Most Students
+Country with Most Students = 
+VAR TopCountryTable = 
+    TOPN(
+        1, 
+        ALLSELECTED('cleaned_walsoft_dataset (2)'[Country]), 
+        [Total Students], 
+        DESC
+    )
+RETURN
+    MINX(TopCountryTable, 'cleaned_walsoft_dataset (2)'[Country])

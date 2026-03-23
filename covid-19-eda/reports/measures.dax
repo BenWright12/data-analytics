@@ -1,0 +1,127 @@
+----------------------------------------------------------- 
+COVID-19 ANALYSIS DASHBOARD - DAX MEASURES
+Project: Covid-19 Resilience & Risk Audit Dashboard
+Author: Ben Wright
+Last Updated: Mar 2026
+----------------------------------------------------------- 
+
+
+=========================================================== 
+   1. GLOBAL RESILIENCE OVERVIEW
+===========================================================
+-- Tests per 1M People
+Tests per 1M People = 
+VAR TotalTests = SUM('cleaned_v_global_resilience_trends'[Total Tests])
+VAR TotalPop = SUM('cleaned_v_global_resilience_trends'[Population])
+RETURN
+IF(
+    TotalPop > 0, 
+    (TotalTests / TotalPop) * 1000000, 
+    0
+)
+
+-- Average Testing Intensity
+Average Testing Intensity = AVERAGE(cleaned_v_global_resilience_trends[Testing Intensity])
+
+-- Global Mortality Rate
+Global Mortality Rate = 
+DIVIDE(
+    SUM('cleaned_v_global_resilience_trends'[Deaths]), 
+    SUM('cleaned_v_global_resilience_trends'[Confirmed]), 
+    0
+) *100
+
+-- Total Tests Conducted
+Total Tests Conducted = COUNTROWS(cleaned_v_global_resilience_trends)
+
+-- Resilience Tier Column
+Resilience Tier = 
+SWITCH( TRUE(),
+    'cleaned_v_global_resilience_trends'[Testing Intensity] >= 50, "High (Leader)",
+    'cleaned_v_global_resilience_trends'[Testing Intensity] >= 20, "Moderate (Stable)",
+    'cleaned_v_global_resilience_trends'[Testing Intensity] > 0, "Low (Vulnerable)",
+    "No Data/Inactive"
+)
+
+
+===========================================================
+   2. EFFICIENCY & CORRELATION
+===========================================================
+-- Leader Count
+Leader Count = 
+CALCULATE(
+    DISTINCTCOUNT('cleaned_v_global_resilience_trends'[Country/Region]), 
+    'cleaned_v_global_resilience_trends'[Resilience Tier] = "High (Leader)"
+)
+
+-- Recovery Rate %
+Recovery Rate % = 
+DIVIDE(
+    SUM('cleaned_v_global_resilience_trends'[Recovered]), 
+    SUM('cleaned_v_global_resilience_trends'[Confirmed]), 
+    0
+) * 100
+
+-- Resilience Gap
+Resilience Gap = 
+VAR LatestDate = MAX('cleaned_v_global_resilience_trends'[Date])
+VAR CurrentAvg = 
+    CALCULATE(
+        AVERAGE('cleaned_v_global_resilience_trends'[Testing Intensity]),
+        'cleaned_v_global_resilience_trends'[Date] = LatestDate
+    )
+RETURN
+50 - CurrentAvg
+
+-- Population at Risk
+Population at Risk = 
+VAR LatestMonth = MAX('cleaned_v_global_resilience_trends'[Date])
+RETURN
+CALCULATE(
+    SUM('cleaned_v_global_resilience_trends'[Population]),
+    'cleaned_v_global_resilience_trends'[Resilience Tier] = "Low (Vulnerable)",
+    'cleaned_v_global_resilience_trends'[Date] = LatestMonth
+)
+
+-- Total Global Population
+Total Global Population = 
+VAR LatestMonth = MAX('cleaned_v_global_resilience_trends'[Date])
+RETURN
+CALCULATE(
+    SUM('cleaned_v_global_resilience_trends'[Population]),
+    ALL('cleaned_v_global_resilience_trends'[Resilience Tier]),
+    'cleaned_v_global_resilience_trends'[Date] = LatestMonth
+)
+
+
+===========================================================
+   3. RISKS & STRATEGIC OUTLOOK
+===========================================================
+-- Leader Avg Recovery %
+Leader Avg Recovery % = 
+CALCULATE(
+    [Recovery Rate %], 
+    'cleaned_v_global_resilience_trends'[Resilience Tier] = "High (Leader)"
+)
+
+-- Priority Intervention Count
+Priority Intervention Count = 
+CALCULATE(
+    DISTINCTCOUNT('cleaned_v_global_resilience_trends'[Country/Region]),
+    'cleaned_v_global_resilience_trends'[Resilience Tier] = "Low (Vulnerable)",
+    'cleaned_v_global_resilience_trends'[Population] > 10000000
+)
+
+-- Testing Growth %
+Testing Growth % = 
+VAR CurrentIntensity = [Average Testing Intensity]
+VAR PreviousMonthIntensity = 
+    CALCULATE(
+        [Average Testing Intensity], 
+        DATEADD('cleaned_v_global_resilience_trends'[Date], -1, MONTH)
+    )
+RETURN
+DIVIDE(CurrentIntensity - PreviousMonthIntensity, PreviousMonthIntensity, 0)
+
+-- Average Testing Intensity
+Average Testing Intensity = AVERAGE(cleaned_v_global_resilience_trends[Testing Intensity])

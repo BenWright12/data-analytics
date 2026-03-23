@@ -1,0 +1,244 @@
+----------------------------------------------------------- 
+RAVENSTACK SAAS DASHBOARD - DAX MEASURES
+Project: RavenStack Executive Monitoring
+Author: Ben Wright
+Last Updated: Jan 2026
+----------------------------------------------------------- 
+
+
+=========================================================== 
+   1. REVENUE & GROWTH
+===========================================================
+-- Total Rows
+Total Rows Count Account = COUNTROWS('cleaned_ravenstack_accounts')
+
+-- Country full name column used for the 'Global User Distribution by Industry' chart
+Country Full Name = 
+SWITCH(
+    'cleaned_ravenstack_accounts'[country],
+    "AUS", "Australia",
+    "USA", "United States",
+    'cleaned_ravenstack_accounts'[country]
+)
+
+-- 2023 Net Result
+2023 Net Result = 
+VAR Sales2023 = CALCULATE(SUM('cleaned_ravenstack_subscriptions'[mrr_amount]), YEAR('cleaned_ravenstack_subscriptions'[start_date]) = 2023)
+VAR Churn2023 = CALCULATE(SUM('cleaned_ravenstack_churn_events'[refund_amount_usd]), YEAR('cleaned_ravenstack_churn_events'[churn_date]) = 2023)
+RETURN
+Sales2023 - Churn2023
+
+-- 2024 Net Result
+2024 Net Result = 
+VAR Sales2024 = CALCULATE(SUM('cleaned_ravenstack_subscriptions'[mrr_amount]), YEAR('cleaned_ravenstack_subscriptions'[start_date]) = 2024)
+VAR Churn2024 = CALCULATE(SUM('cleaned_ravenstack_churn_events'[refund_amount_usd]), YEAR('cleaned_ravenstack_churn_events'[churn_date]) = 2024)
+RETURN
+Sales2024 - Churn2024
+
+-- Most Used Plan Tier 
+Most Used Plan Tier = 
+VAR TopPlanName = TOPN(1, VALUES('cleaned_ravenstack_accounts'[plan_tier]), [Total Rows Count Account], DESC)
+VAR TopValue = MAXX(TopPlanName, [Total Rows Count Account])
+RETURN
+CONCATENATEX(TopPlanName, 'cleaned_ravenstack_accounts'[plan_tier]) & " (" & FORMAT(TopValue, "#,##0") & ")"
+
+-- Most Used Referral Option 
+Most Used Referral Option = 
+VAR TopPlanName = 
+    TOPN(
+        1, 
+        VALUES('cleaned_ravenstack_accounts'[referral_source]), 
+        [Total Rows Count Account], 
+        DESC
+    )
+VAR TopValue = MAXX(TopPlanName, [Total Rows Count Account])
+
+RETURN
+CONCATENATEX(
+    TopPlanName, 
+    UPPER(LEFT('cleaned_ravenstack_accounts'[referral_source], 1)) & 
+    LOWER(RIGHT('cleaned_ravenstack_accounts'[referral_source], LEN('cleaned_ravenstack_accounts'[referral_source]) - 1))
+) 
+& " (" & FORMAT(TopValue, "#,##0") & ")"
+
+-- Month Number - used to order the months throughout the slide
+Month Number = MONTH('cleaned_ravenstack_subscriptions'[start_date])
+
+-- Month Name - used to reformat the month names
+Month Name = FORMAT('cleaned_ravenstack_subscriptions'[start_date].[Date], "MMM")
+
+
+===========================================================
+   2. CHURN & RISK
+===========================================================
+-- Total Rows Count Churn
+Total Rows Count Churn = COUNTROWS('cleaned_ravenstack_churn_events')
+
+-- Total 2023 Churn Refund
+Total 2023 Churn Refund = 
+Var Churn2023 = CALCULATE(SUM('cleaned_ravenstack_churn_events'[refund_amount_usd]), YEAR('cleaned_ravenstack_churn_events'[churn_date]) = 2023)
+RETURN
+Churn2023
+
+-- Total 2024 Churn Refund 
+Total 2024 Churn Refund = 
+Var Churn2024 = CALCULATE(SUM('cleaned_ravenstack_churn_events'[refund_amount_usd]), YEAR('cleaned_ravenstack_churn_events'[churn_date]) = 2024)
+RETURN
+Churn2024
+
+-- Highest Feedback Response
+Highest Feedback Response = 
+VAR TopFeedbackTable = 
+    TOPN(
+        1, 
+        VALUES('cleaned_ravenstack_churn_events'[reason_code]), 
+        [Total Rows Count Churn], 
+        DESC
+    )
+VAR TopName = MAXX(TopFeedbackTable, 'cleaned_ravenstack_churn_events'[reason_code])
+VAR TopValue = MAXX(TopFeedbackTable, [Total Rows Count Churn])
+RETURN
+UPPER(LEFT(TopName, 1)) & LOWER(RIGHT(TopName, LEN(TopName) - 1))
+
+-- Second Highest Feedback Response 
+Second Highest Feedback = 
+VAR Top2Table = 
+    TOPN(
+        2, 
+        VALUES('cleaned_ravenstack_churn_events'[feedback_text]), 
+        [Total Rows Count Churn], 
+        DESC
+    )
+VAR Top2Value = MINX(Top2Table, [Total Rows Count Churn])
+VAR SecondName = MAXX(FILTER(Top2Table, [Total Rows Count Churn] = Top2Value), 'cleaned_ravenstack_churn_events'[feedback_text])
+VAR S_Pos = SEARCH(" ", SecondName, 1, 0)
+
+RETURN 
+IF(
+    S_Pos = 0,
+    -- If no space is found, just capitalise the first letter
+    UPPER(LEFT(SecondName, 1)) & LOWER(MID(SecondName, 2, LEN(SecondName))),
+    -- If a space is found, capitalise the first letter of BOTH words
+    VAR Word1 = UPPER(LEFT(SecondName, 1)) & LOWER(MID(SecondName, 2, S_Pos - 2))
+    VAR Word2 = UPPER(MID(SecondName, S_Pos + 1, 1)) & LOWER(MID(SecondName, S_Pos + 2, LEN(SecondName)))
+    RETURN Word1 & " " & Word2
+)
+
+
+===========================================================
+   3. FEATURES
+===========================================================
+-- Activity Count
+Activity Count = COUNTROWS('cleaned_ravenstack_feature_usage')
+
+-- Month Year column 
+Month Year = FORMAT('cleaned_ravenstack_feature_usage'[usage_date], "MMM YYYY")
+
+-- 2023 Total Errors
+2023 Total Errors = 
+VAR ErrorsIn2023 = 
+    CALCULATE(
+        SUM('cleaned_ravenstack_feature_usage'[error_count]), 
+        YEAR('cleaned_ravenstack_feature_usage'[usage_date]) = 2023
+    )
+RETURN 
+    ErrorsIn2023
+
+-- 2024 Total Errors
+2024 Total Errors = 
+VAR ErrorsIn2024 = 
+    CALCULATE(
+        SUM('cleaned_ravenstack_feature_usage'[error_count]), 
+        YEAR('cleaned_ravenstack_feature_usage'[usage_date]) = 2024
+    )
+RETURN 
+    ErrorsIn2024
+
+-- Least Used Feature by Time
+Least Used Feature by Time = 
+VAR TotalDurationByFeature = 
+    TOPN(
+        1, 
+        VALUES('cleaned_ravenstack_feature_usage'[feature_name]), 
+        CALCULATE(SUM('cleaned_ravenstack_feature_usage'[usage_duration_secs])), 
+        ASC
+    )
+VAR RawName = MAXX(TotalDurationByFeature, 'cleaned_ravenstack_feature_usage'[feature_name])
+RETURN 
+    UPPER(LEFT(RawName, 1)) & LOWER(RIGHT(RawName, LEN(RawName) - 1))
+
+-- Most Used Feature by Time
+Most Used Feature by Time = 
+VAR TotalDurationByFeature = 
+    TOPN(
+        1, 
+        VALUES('cleaned_ravenstack_feature_usage'[feature_name]), 
+        CALCULATE(SUM('cleaned_ravenstack_feature_usage'[usage_duration_secs])), 
+        DESC
+    )
+VAR RawName = MAXX(TotalDurationByFeature, 'cleaned_ravenstack_feature_usage'[feature_name])
+RETURN 
+    UPPER(LEFT(RawName, 1)) & LOWER(RIGHT(RawName, LEN(RawName) - 1))
+
+-- Total Usage by Hours
+Total Usage Hours = 
+VAR TotalSeconds = SUM('cleaned_ravenstack_feature_usage'[usage_duration_secs])
+RETURN
+    DIVIDE(TotalSeconds, 3600, 0)
+
+
+===========================================================
+   3. SLA COMPLIANCE
+===========================================================
+-- Ticket Count
+Ticket Count = COUNTROWS('cleaned_ravenstack_support_tickets')
+
+-- Average Resolution (hours)
+Avg Resolution (Hours) = AVERAGE('cleaned_ravenstack_support_tickets'[resolution_time_hours])
+
+-- Average Response (hours)
+Avg Response (Hours) = AVERAGE('cleaned_ravenstack_support_tickets'[first_response_time_minutes]) / 60
+
+-- Most Raised Priority Type
+Most Raised Priority Type = 
+VAR RawName = 
+    TOPN(
+        1, 
+        VALUES('cleaned_ravenstack_support_tickets'[priority]), 
+        [Ticket Count], 
+        DESC
+    )
+RETURN 
+UPPER(LEFT(RawName, 1)) & LOWER(RIGHT(RawName, LEN(RawName) - 1))
+
+-- Least Raised Priority Type 
+Least Raised Priority Type = 
+VAR RawName = 
+    TOPN(
+        1, 
+        VALUES('cleaned_ravenstack_support_tickets'[priority]), 
+        [Ticket Count], 
+        ASC
+    )
+RETURN 
+UPPER(LEFT(RawName, 1)) & LOWER(RIGHT(RawName, LEN(RawName) - 1))
+
+-- Satisfaction Group column
+Satisfaction Group = 
+SWITCH(
+    TRUE(),
+    'cleaned_ravenstack_support_tickets'[satisfaction_score] >= 4, "Satisfied (4-5)",
+    'cleaned_ravenstack_support_tickets'[satisfaction_score] = 3, "Neutral (3)",
+    'cleaned_ravenstack_support_tickets'[satisfaction_score] <= 1-2, "Unsatisfied (1-2)",
+    "No Score"
+)
+
+-- Priority sort column
+Priority Sort = 
+SWITCH(
+    'cleaned_ravenstack_support_tickets'[priority],
+    "urgent", 1,
+    "high", 2,
+    "medium", 3,
+    "low", 4
+)

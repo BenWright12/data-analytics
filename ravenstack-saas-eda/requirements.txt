@@ -1,0 +1,18 @@
+Python libraries used throughout each notebook:
+
+Core Data Processing
+- pandas==2.3.2
+- numpy == 2.3.2
+
+Database Connectivity
+- sqlalchemy==2.0.43
+- python-dotenv==1.2.1
+
+Visualisation
+- matplotlib==3.10.6
+- seaborn==0.13.2
+- plotly==6.3.0
+- squarify==0.4.4
+
+Analysis & Natural Language Processing (NLP)
+- textblob==0.19.0
