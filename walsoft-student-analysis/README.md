@@ -70,7 +70,7 @@ The Cleaning Challenge: To ensure a "single source of truth", the raw data requi
 ## Repository Structure
 walsoft-student-analysis/
 
-├── datasets/
+├── 01_datasets/
 
 │   ├── cleaned/
 
@@ -80,18 +80,18 @@ walsoft-student-analysis/
 
 │   │   └── raw_walsoft_dataset.csv
 
-├── reports/
+├── 02_sql_cleaning/
+
+│   └── walsoft_student_analysis_cleaned.sql
+
+├── 03_reports/
 
 │   ├── measures.dax
 
 
 │   └── walsoft_student_analysis_dashboard.pbix 
 
-├── sql/
-
-│   └── walsoft_student_analysis_cleaned.sql
-
-├── visuals/
+├── 04_dashboard_visuals/
 
 │   ├── slide_1_enrolment_insights_and_student_profile.png
 

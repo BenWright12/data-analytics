@@ -58,7 +58,7 @@ The Cleaning Challenge: To ensure the dashboard reflected accurate market condit
 ## Repository Structure
 airbnb-open-data-analysis/
 
-├── datasets/
+├── 01_datasets/
 
 │   ├── cleaned/
 
@@ -68,18 +68,17 @@ airbnb-open-data-analysis/
 
 │   │   └── raw_airbnb_open_dataset.csv
 
-├── reports/
-
-│   ├── airbnb_open_data_dashboard.twbx
-
-
-│   └── tableau_calculations.md
-
-├── sql/
+├── 02_sql_cleaning/
 
 │   └── airbnb_open_data_cleaned.sql
 
-├── visuals/
+├── 03_reports/
+
+│   ├── airbnb_open_data_dashboard.twbx
+
+│   └── tableau_calculations.md
+
+├── 04_dashboard_visuals/
 
 │   ├── slide_1_investment_and_pricing.png
 

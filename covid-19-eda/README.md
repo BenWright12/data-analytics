@@ -63,7 +63,7 @@ The core of the project relies on a robust SQL processing layer to transform raw
 ## Repository Structure
 covid-19-eda/
 
-├── datasets/
+├── 01_datasets/
 
 │   ├── cleaned/
 
@@ -89,11 +89,29 @@ covid-19-eda/
 
 │   │   └── raw_worldometer_data.csv
 
-├── notebooks/
+├── 02_sql_cleaning/
+
+│   └── covid_19_data_cleaned.sql
+
+├── 03_notebooks/
 
 │   └── covid_19_eda.ipynb
 
-├── reports/
+├── 04_eda_visualisations/
+
+│   ├── plot_1_top_10_most_resilient_testers_as_of_2020_07_27.png
+
+│   ├── plot_2_correlation_between_testing_intensity_and_morality_rate.png
+
+│   ├── plot_3_testing_intensity_vs_recover_rate.png
+
+│   ├── plot_4_top_10_countries_by_recovery_rate_and_their_testing_intensity.png
+
+│   ├── plot_5_testing_intensity_by_who_region.png
+
+│   └── plot_6_evolution_of_testing_intensity_top_10_most_affected_countries.png
+
+├── 05_reports/
 
 │   ├── visuals/
 
@@ -110,24 +128,6 @@ covid-19-eda/
 │   ├── measures.dax
 
 │   └── README.md
-
-├── sql/
-
-│   └── covid_19_data_cleaned.sql
-
-├── visualisations/
-
-│   ├── plot_1_top_10_most_resilient_testers_as_of_2020_07_27.png
-
-│   ├── plot_2_correlation_between_testing_intensity_and_morality_rate.png
-
-│   ├── plot_3_testing_intensity_vs_recover_rate.png
-
-│   ├── plot_4_top_10_countries_by_recovery_rate_and_their_testing_intensity.png
-
-│   ├── plot_5_testing_intensity_by_who_region.png
-
-│   └── plot_6_evolution_of_testing_intensity_top_10_most_affected_countries.png
 
 ├── .env
 

@@ -65,7 +65,7 @@ The analysis utilises cleaned CRM and billing datasets covering the 2023–2024 
 ## Repository Structure
 ravenstack-saas-eda/
 
-├── datasets/
+├── 01_datasets/
 
 │   ├── cleaned/
 
@@ -91,37 +91,17 @@ ravenstack-saas-eda/
 
 │   │   └── raw_ravenstack_support_tickets.csv
 
-├── notebooks/
+├── 02_sql_cleaning/
+
+│   └── ravenstack_datasets_cleaned.sql
+
+├── 03_notebooks/
 
 │   ├── 01_further_data_cleaning.ipynb
 
 │   └── 02_ravenstack_eda.ipynb
 
-├── reports/
-
-│   ├── visuals/
-
-│   │   ├── ravenstack_dashboard_visualisation.pdf
-
-│   │   ├── slide_1_ravenstack_sales_and_customer_engagement.png
-
-│   │   ├── slide_2_ravenstack_churn_volume_and_company_lapses.png
-
-│   │   ├── slide_3_ravenstack_product_and_activity_analysis.png
-
-│   │   └── slide_4_ravenstack_sla_compliance_report.png
-
-│   ├── measures.dax
-
-│   ├── ravenstack_dashboard.pbix
-
-│   └── README.md
-
-├── sql/
-
-│   └── ravenstack_datasets_cleaned.sql
-
-├── visualisations/
+├── 04_eda_visualisations/
 
 │   ├── plot_1_total_monthly_recurring_revenue_mrr.png
 
@@ -144,6 +124,26 @@ ravenstack-saas-eda/
 │   ├── plot_10_fy2024_annual_revenue_audit_growth_vs_refund_attrition.png 
 
 │   └── plot_11_fy2024_monthly_revenue_audit_sales_vs_refund_attrition.png
+
+├── 05_reports/
+
+│   ├── visuals/
+
+│   │   ├── ravenstack_dashboard_visualisation.pdf
+
+│   │   ├── slide_1_ravenstack_sales_and_customer_engagement.png
+
+│   │   ├── slide_2_ravenstack_churn_volume_and_company_lapses.png
+
+│   │   ├── slide_3_ravenstack_product_and_activity_analysis.png
+
+│   │   └── slide_4_ravenstack_sla_compliance_report.png
+
+│   ├── measures.dax
+
+│   ├── ravenstack_dashboard.pbix
+
+│   └── README.md
 
 ├── .env
 

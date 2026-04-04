@@ -64,7 +64,7 @@ The Cleaning Challenge: This project served as an end-to-end exercise in data wr
 ## Repository Structure
 cafe-sales-executive-summary/
 
-├── datasets/
+├── 01_datasets/
 
 │   ├── cleaned/
 
@@ -74,17 +74,17 @@ cafe-sales-executive-summary/
 
 │   │   └── raw_cafe_sales_dataset.csv
 
-├── reports/
+├── 02_sql_cleaning/
+
+│   └── cafe_sales_cleaned.sql
+
+├── 03_reports/
 
 │   ├── cafe_sales_dashboard.twbx
 
 │   └── tableau_calculations.md
 
-├── sql/
-
-│   └── cafe_sales_cleaned.sql
-
-├── visuals/
+├── 04_dashboard_visuals/
 
 │   ├── slide_1_executive_sales_overview.png
 
