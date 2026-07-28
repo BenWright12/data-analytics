@@ -1,6 +1,8 @@
-# Data Analyst Portfolio | Ben Wright
+# Data Analytics & Business Intelligence | Ben Wright
 
-Welcome! I am a Data Analyst specialising in building end-to-end analytical solutions; from SQL based data engineering to executive level visualisations in Tableau, Power BI, and Python. My portfolio spans across Revenue Operations, Public Health, EdTech, Market Research, and Retail Operations, demonstrating my ability to transform fragmented, noisy data into high impact strategic insights across diverse industries.
+Bridging the gap between raw data architecture and executive decision making. The end to end analytical solutions detailed below range from SQL based data engineering to executive level visualisations in Tableau, Power BI, and Python. 
+
+My work in this space focuses on **Root Cause Analysis, Advanced DAX/SQL Logic, Natural Language Processing (NLP), and Interactive Dashboards**, transforming fragmented, noisy data into high impact strategic insights across diverse industries.
 
 ## Portfolio Navigation
 
