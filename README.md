@@ -1,85 +1,101 @@
-# Data Analytics & Business Intelligence | Ben Wright
+# Applied Data Science \& Analytics | Ben Wright
 
-Bridging the gap between raw data architecture and executive decision making. The end to end analytical solutions detailed below range from SQL based data engineering to executive level visualisations in Tableau, Power BI, and Python. 
+A collection of applied analytics projects exploring real world problems through Python, SQL, statistical analysis and data visualisation.
 
-My work in this space focuses on **Root Cause Analysis, Advanced DAX/SQL Logic, Natural Language Processing (NLP), and Interactive Dashboards**, transforming fragmented, noisy data into high impact strategic insights across diverse industries.
+Projects demonstrate data cleaning, exploratory analysis, feature engineering, natural language processing and the interpretation of analytical findings across multiple domains.
 
-## Portfolio Navigation
+## Project Overview
 
-[SaaS & Revenue Ops: RavenStack Analysis](#saas--revenue-ops-ravenstack-analysis)
+| Project | Domain | Technologies |
+| --- | --- | --- |
+| [RavenStack](<./ravenstack-saas-eda>) | SaaS \& Revenue Analytics | Python, SQL, Power BI, NLP |
+| [Global COVID-19](<./covid-19-eda>) | Public Health | Python, SQL, Power BI |
+| [Walsoft](<./walsoft-student-analysis>) | Educational Analytics | SQL, Power BI, DAX |
+| [NYC Airbnb](<./airbnb-open-data-analysis>) | Market Research | SQL, Tableau |
+| [Cafe Sales](<./cafe-sales-analysis>) | Operational Analytics | SQL, Tableau |
 
-[Public Health: Global COVID-19 Resilience](#public-health-global-covid-19-resilience)
+## Selected Projects
 
-[EdTech: Walsoft Student Performance](#edtech-walsoft-student-performance-analysis)
+### 01 — RavenStack SaaS Analysis
 
-[Market Research: NYC Airbnb Audit](#market-research-nyc-airbnb-audit)
+**Objective:** Investigate an $82k customer retention loss despite 750% annual revenue growth.
 
-[Retail Operations: Cafe Sales Integrity Audit](#retail-operations-cafe-sales-integrity-audit)
+**Methodology:**
 
-[Technical Skills Summary](#technical-skills-summary)
+- Data cleaning and integration using SQL.
+- Customer support ticket analysis using Python and NLP.
+- Revenue and customer churn analysis using Power BI.
 
-## Featured Projects
+**Key finding:** Identified a 36 hour support resolution bottleneck associated with customer churn across both free tier and enterprise customers.
 
-### SaaS & Revenue Ops: RavenStack Analysis
-**Tools:** Python (NLP/Seaborn), MySQL Workbench, Power BI
+[Explore project](<./ravenstack-saas-eda>)
 
-**Goal:** Investigate an $82k retention leak happening despite a 750% annual revenue surge.
+### 02 — Global COVID-19 Resilience
 
-**Action:** To engineer a clean data pipeline from messy logs and use Natural Language Processing (NLP) in Python to analyse customer support tickets.
+**Objective:** Investigate relationships between national testing strategies and health outcomes during the initial 2020 pandemic.
 
-**Result:** I traced the churn spike to a 36 hour support resolution bottleneck that was uniformly affecting both free tier and high value Enterprise clients.
+**Methodology:**
 
-📁 [View Project Folder](./ravenstack-saas-eda)
+- Integration of infection and testing datasets.
+- Feature engineering to calculate testing intensity.
+- Exploratory analysis of recovery and mortality patterns.
 
-### Public Health: Global COVID-19 Resilience
-**Tools:** Python (Seaborn/Pandas), MySQL Workbench, Power BI
+**Key finding:** Countries maintaining a testing to positive case ratio of approximately 50:1 showed more favourable recovery and mortality patterns in the analysed data.
 
-**Goal:** Determine the threshold for "National Resilience" during the initial 2020 pandemic surge.
+[Explore project](<./covid-19-eda>)
 
-**Action:** To integrate WHO (World Health Organisation) infection data with global testing logs to engineer the "Testing Intensity" metric (tests per confirmed case), allowing for normalised comparisons across regions.
+### 03 — Walsoft Student Performance
 
-**Result:** I proved that nations maintaining a 50:1 testing to positive ratio experienced significantly higher recovery trajectories and lower mortality rates.
+**Objective:** Explore demographic and behavioural factors associated with student performance.
 
-📁 [View Project Folder](./covid-19-eda)
+**Methodology:**
 
-### EdTech: Walsoft Student Performance Analysis
-**Tools:** MySQL Workbench, Power BI (Advanced DAX)
+- SQL based data cleaning and transformation.
+- Development of analytical measures using DAX.
+- Analysis of study hours, educational background and assessment performance.
 
-**Goal:** Identify the primary demographic and behavioral drivers of student success in technical cohorts.
+**Key finding:** Study hours emerged as a stronger observed indicator of assessment performance than previous educational attainment.
 
-**Action:** To clean a highly fragmented global enrollment dataset and to utilise Advanced DAX Measures to correlate study hours with Python and Database proficiency.
+[Explore project](<./walsoft-student-analysis>)
 
-**Result:** I discovered that raw study hours were the number one predictor of exam success, significantly outweighing a student's previous education level.
+### 04 — NYC Airbnb Market Analysis
 
-📁 [View Project Folder](./walsoft-student-analysis)
+**Objective:** Investigate pricing patterns, host verification and short term rental market characteristics across New York City.
 
-### Market Research: NYC Airbnb Audit
-**Tools:** MySQL Workbench, Tableau
+**Methodology:**
 
-**Goal:** Evaluate the pricing consistency and investment potential, host reliability and supply and inventory of the NYC short term rental market.
+- SQL based data preparation and outlier filtering.
+- Comparative analysis across geographical regions.
+- Interactive visualisation using Tableau.
 
-**Action:** To execute an extensive SQL cleaning process for 20 years of inconsistent data and to normalise distributions by explicitly filtering out 999 night stay outliers.
+**Key finding:** Identified a discrepancy between premium rental pricing and host verification in Manhattan.
 
-**Result:** I highlighted a critical "Trust Gap" in Manhattan, where premium pricing lacked a corresponding level of host verification compared to other boroughs.
+[Explore project](<./airbnb-open-data-analysis>)
 
-📁 [View Project Folder](./airbnb-open-data-analysis)
+### 05 — Cafe Sales Integrity Analysis
 
-### Retail Operations: Cafe Sales Integrity Audit
-**Tools:** MySQL Workbench, Tableau
+**Objective:** Investigate transaction errors and their potential impact on reported monthly revenue.
 
-**Goal:** Conduct a root cause analysis of systemic transaction "Errors" that were masking true monthly revenue.
+**Methodology:**
 
-**Action:** To perform a SQL audit to isolate failed payments by item category, payment method, and time of day.
+- SQL based transaction auditing.
+- Analysis of errors across product categories, payment methods and time periods.
+- Revenue visualisation using Tableau.
 
-**Result:** I proved that a perceived revenue dip in May was actually caused by a Point of Sale API failure rather than changing consumer trends, preventing unnecessary cuts to the marketing budget.
+**Key finding:** Transaction error patterns suggested that the apparent May revenue decline may have been influenced by point of sale system issues rather than changes in customer demand.
 
-📁 [View Project Folder](./cafe-sales-analysis)
+[Explore project](<./cafe-sales-analysis>)
 
-## Technical Skills Summary
-- **Data Engineering & Database:** SQL (MySQL Workbench), CTEs, Window Functions, Schema Design, Data Wrangling
+## Technical Skills Demonstrated
 
-- **Programming & Analysis:** Python (Pandas, NumPy, Plotly, Seaborn, TextBlob for NLP), Statistical Correlation, Sentiment Analysis
+- **Programming:** Python, Pandas, NumPy
+- **Database Management:** SQL, CTEs, window functions, schema design
+- **Data Science:** Exploratory data analysis, feature engineering, correlation analysis, sentiment analysis
+- **Visualisation:** Seaborn, Plotly, Power BI, Tableau
+- **Business Intelligence:** DAX, Power Query, calculated fields and LOD expressions
 
-- **Business Intelligence:** Power BI (Advanced DAX, Power Query), Tableau (Calculated Fields, LOD Expressions)
+## Research and Development
 
-- **Domain Expertise:** Revenue Operations (MRR/Churn), Market Research, Operational Auditing, Public Health Analytics, EdTech Performance Metrics
+As part of my MSc in Data Science \& AI at Birkbeck, University of London, I am continuing to develop my knowledge of statistical modelling, machine learning and reproducible analytical methods.
+
+[GitHub Profile](<https://github.com/BenWright12>) | [LinkedIn](<https://www.linkedin.com/in/benwright213546/>)
